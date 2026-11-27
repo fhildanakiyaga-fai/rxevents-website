@@ -32,7 +32,6 @@
 
     </section>
 
-
     <!-- Contact Content -->
     <section class="rx-contact-content">
 
@@ -48,7 +47,6 @@
                     </strong>
                 </div>
             </div>
-
 
             <div class="rx-contact-detail">
                 <div class="rx-contact-icon">✉</div>
@@ -87,7 +85,6 @@
 
         </div>
 
-
         <!-- Contact Form -->
         <div class="rx-contact-form-card">
 
@@ -113,7 +110,6 @@
 
             </div>
 
-
             <div class="rx-contact-row">
 
                 <div class="rx-contact-field">
@@ -135,7 +131,6 @@
                 </div>
 
             </div>
-
 
             <div class="rx-contact-field">
 

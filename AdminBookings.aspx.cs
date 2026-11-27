@@ -18,23 +18,26 @@ namespace RxEvents
             new DatabaseHelper();
 
         protected void Page_Load(object sender, EventArgs e)
-        {
-            if (Session["UserID"] == null ||
-                Session["RoleID"] == null ||
-                Convert.ToInt32(Session["RoleID"]) != 1)
-            {
-                Response.Redirect("~/Login.aspx");
-                return;
-            }
+{
+    int roleID;
 
-            if (!IsPostBack)
-            {
-                LoadEventFilter();
-                LoadBookingStatistics();
-                BindBookings();
-                ClearBookingDetails();
-            }
-        }
+    if (Session["UserID"] == null ||
+        Session["RoleID"] == null ||
+        !int.TryParse(Convert.ToString(Session["RoleID"]), out roleID) ||
+        roleID != 1)
+    {
+        Response.Redirect("~/Login.aspx");
+        return;
+    }
+
+    if (!IsPostBack)
+    {
+        LoadEventFilter();
+        LoadBookingStatistics();
+        BindBookings();
+        ClearBookingDetails();
+    }
+}
 
         // --------------------------------------------------
         // SUMMARY CARDS

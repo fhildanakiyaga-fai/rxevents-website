@@ -518,19 +518,23 @@ namespace RxEvents
         }
 
         private string Csv(object value)
+{
+    string text = value == null || value == DBNull.Value
+        ? ""
+        : Convert.ToString(value);
+
+    if (!string.IsNullOrEmpty(text))
+    {
+        string trimmedText = text.TrimStart();
+
+        if (trimmedText.StartsWith("=") ||
+            trimmedText.StartsWith("+") ||
+            trimmedText.StartsWith("-") ||
+            trimmedText.StartsWith("@"))
         {
-            string text = value == null || value == DBNull.Value
-                ? ""
-                : Convert.ToString(value);
-
-            if (!string.IsNullOrEmpty(text) &&
-                (text.StartsWith("=") || text.StartsWith("+") ||
-                 text.StartsWith("-") || text.StartsWith("@")))
-            {
-                text = "'" + text;
-            }
-
-            return "\"" + text.Replace("\"", "\"\"") + "\"";
+            text = "'" + text;
         }
     }
+
+    return "\"" + text.Replace("\"", "\"\"") + "\"";
 }

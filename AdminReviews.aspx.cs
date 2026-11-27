@@ -253,18 +253,15 @@ namespace RxEvents
             return new string('★', rating) +
                    new string('☆', 5 - rating);
         }
-
         protected string GetReviewStatusCss(object statusValue)
         {
-            string status = Convert.ToString(statusValue);
+        
+           string status = Convert.ToString(statusValue);
 
             if (status == "Approved")
-                return "reviews-status-approved";
+            return "reviews-status-approved";
 
-            if (status == "Rejected")
-                return "reviews-status-rejected";
-
-            return "reviews-status-pending";
+          return "reviews-status-pending";
         }
 
         private void BindReviewPagination()

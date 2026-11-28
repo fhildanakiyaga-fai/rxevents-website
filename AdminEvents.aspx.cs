@@ -1,4 +1,3 @@
-﻿
 using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -19,9 +18,11 @@ namespace RxEvents
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            int roleID;
+
             if (Session["UserID"] == null ||
-                Session["RoleID"] == null ||
-                Convert.ToInt32(Session["RoleID"]) != 1)
+                !int.TryParse(Convert.ToString(Session["RoleID"]), out roleID) ||
+                roleID != 1)
             {
                 Response.Redirect("~/Login.aspx");
                 return;
@@ -325,7 +326,6 @@ namespace RxEvents
                     ? (object)endDate.Value.Date
                     : DBNull.Value;
         }
-
 
         // ------------------------------------------
         // SEARCH / FILTER BUTTON
@@ -642,7 +642,9 @@ namespace RxEvents
 
             return null;
         }
+
         private const int PageSize = 4;
+
         private int CurrentPage
         {
             get
@@ -742,8 +744,8 @@ namespace RxEvents
             object sender, EventArgs e)
         {
             CurrentPage++;
+
             LoadEvents();
         }
-
     }
 }

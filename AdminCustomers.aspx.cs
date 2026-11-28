@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Globalization;
@@ -615,15 +615,21 @@ namespace RxEvents
             }
         }
 
+        // Protects exported CSV values from spreadsheet formula execution.
         private string Csv(object value)
         {
-            string text = value == null || value == DBNull.Value
-                ? ""
-                : Convert.ToString(value);
+            string text =
+                value == null || value == DBNull.Value
+                    ? ""
+                    : Convert.ToString(value, CultureInfo.InvariantCulture);
 
-            if (!string.IsNullOrEmpty(text) &&
-                (text.StartsWith("=") || text.StartsWith("+") ||
-                 text.StartsWith("-") || text.StartsWith("@")))
+            string trimmedText = text.TrimStart();
+
+            if (trimmedText.Length > 0 &&
+                (trimmedText[0] == '=' ||
+                 trimmedText[0] == '+' ||
+                 trimmedText[0] == '-' ||
+                 trimmedText[0] == '@'))
             {
                 text = "'" + text;
             }

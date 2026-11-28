@@ -1,4 +1,3 @@
-﻿
 using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -181,10 +180,23 @@ namespace RxEvents
             bool isActive =
                 EventStatusDropdown.SelectedValue == "1";
 
-            string existingImage = null;
+            string eventIdValue =
+                Request.QueryString["EventID"];
+
+            bool isEditing =
+                !string.IsNullOrWhiteSpace(eventIdValue);
+
             int eventID = 0;
-            bool isEditing = int.TryParse(
-                Request.QueryString["EventID"], out eventID);
+
+            if (isEditing &&
+                (!int.TryParse(eventIdValue, out eventID) ||
+                 eventID <= 0))
+            {
+                EventMessage.Text = "Invalid event ID.";
+                return;
+            }
+
+            string existingImage = null;
 
             if (isEditing)
             {

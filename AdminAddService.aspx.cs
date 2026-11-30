@@ -1,3 +1,4 @@
+
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -32,6 +33,22 @@ namespace RxEvents
             {
                 Response.Redirect("~/Login.aspx");
                 return;
+            }
+
+            // Validate the ServiceID when it is provided in the URL.
+            string serviceIDValue = Request.QueryString["ServiceID"];
+
+            if (serviceIDValue != null)
+            {
+                int serviceID;
+
+                if (!int.TryParse(serviceIDValue, out serviceID) ||
+                    serviceID <= 0)
+                {
+                    ShowMessage("Invalid service ID.", false);
+                    SaveServiceButton.Enabled = false;
+                    return;
+                }
             }
 
             if (!IsPostBack)

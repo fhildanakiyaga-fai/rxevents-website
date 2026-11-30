@@ -1,4 +1,5 @@
-﻿using System;
+
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Globalization;
@@ -81,17 +82,21 @@ namespace RxEvents
                         END), 0
                     ) AS TotalRevenue,
 
-                    SUM(CASE
-                        WHEN PaymentStatus = 'Pending'
-                        THEN 1
-                        ELSE 0
-                    END) AS PendingPayments,
+                    ISNULL(
+                        SUM(CASE
+                            WHEN PaymentStatus = 'Pending'
+                            THEN 1
+                            ELSE 0
+                        END), 0
+                    ) AS PendingPayments,
 
-                    SUM(CASE
-                        WHEN PaymentStatus = 'Paid'
-                        THEN 1
-                        ELSE 0
-                    END) AS SuccessfulPayments
+                    ISNULL(
+                        SUM(CASE
+                            WHEN PaymentStatus = 'Paid'
+                            THEN 1
+                            ELSE 0
+                        END), 0
+                    ) AS SuccessfulPayments
 
                 FROM dbo.Payments;";
 

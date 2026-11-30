@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.IO;
@@ -38,6 +38,22 @@ namespace RxEvents
             {
                 Response.Redirect("~/Login.aspx");
                 return;
+            }
+
+            // Validate the GalleryID when it is provided in the URL.
+            string galleryIDValue = Request.QueryString["GalleryID"];
+
+            if (galleryIDValue != null)
+            {
+                int galleryID;
+
+                if (!int.TryParse(galleryIDValue, out galleryID) ||
+                    galleryID <= 0)
+                {
+                    ShowMessage("Invalid gallery image ID.", false);
+                    SaveGalleryButton.Enabled = false;
+                    return;
+                }
             }
 
             if (!IsPostBack)
